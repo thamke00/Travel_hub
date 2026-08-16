@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelHub - Book Your Perfect Getaway</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --dark: #1a202c;
+            --light: #f7fafc;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --danger: #f56565;
+            --border: #e2e8f0;
+            --text: #2d3748;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #2d3748 100%);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(26, 32, 44, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-auth {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            color: white;
+            padding: 6rem 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(240, 147, 251, 0.2) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: slideInUp 0.8s ease 0.2s backwards;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideInUp 0.8s ease 0.4s backwards;
+        }
+
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 0.8s ease 0.6s backwards;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus,
+        .search-box select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Packages Section */
+        .packages-section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+        }
+
+        .package-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .package-info {
+            padding: 1.5rem;
+        }
+
+        .package-badge {
+            display: inline-block;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .package-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .package-dest {
+            color: var(--primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .package-details {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-label {
+            color: #a0aec0;
+            font-size: 0.8rem;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .package-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .package-price span {
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+
+        .btn-book {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideInDown 0.4s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #a0aec0;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+
+        .modal h2 {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .travelers-container {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .traveler-form {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .traveler-form h4 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-add-traveler {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            border: 2px dashed var(--primary);
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-add-traveler:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            background: linear-gradient(135deg, var(--success) 0%, #38a169 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+        }
+
+        /* Admin Panel */
+        .admin-section {
+            padding: 4rem 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid transparent;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-color: var(--accent);
+        }
+
+        .tab-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background: #f7fafc;
+        }
+
+        table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 2px solid var(--border);
+        }
+
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table tr:hover {
+            background: #f9fafb;
+        }
+
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 0.5rem;
+        }
+
+        .btn-edit {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-delete {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--danger);
+        }
+
+        .btn-view {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+        }
+
+        /* Status Badge */
+        .status {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status.confirmed {
+            background: rgba(72, 187, 120, 0.2);
+            color: var(--success);
+        }
+
+        .status.pending {
+            background: rgba(237, 137, 54, 0.2);
+            color: var(--warning);
+        }
+
+        .status.cancelled {
+            background: rgba(245, 101, 101, 0.2);
+            color: var(--danger);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 32, 44, 0.95);
+            color: white;
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 3000;
+            animation: slideInRight 0.4s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.active {
+            display: flex;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe"></i>
+                    TravelHub
+                </div>
+                <nav>
+                    <a href="#packages">Explore</a>
+                    <a href="#admin">Admin</a>
+                    <button class="btn-auth" onclick="showLoginModal()">Login</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Your Next Adventure</h1>
+                <p>Explore the world's most incredible destinations with TravelHub</p>
+                
+                <div class="search-box">
+                    <input type="text" id="searchDestination" placeholder="Destination...">
+                    <select id="filterDuration">
+                        <option value="">Duration (Days)</option>
+                        <option value="3">3-4 Days</option>
+                        <option value="5">5-7 Days</option>
+                        <option value="8">8+ Days</option>
+                    </select>
+                    <input type="number" id="filterPrice" placeholder="Max Price...">
+                    <button class="search-btn" onclick="filterPackages()">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section" id="packages">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Travel Packages</h2>
+                <p>Handpicked destinations for unforgettable experiences</p>
+            </div>
+            <div class="packages-grid" id="packagesGrid">
+                <!-- Packages will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section class="admin-section" id="admin">
+        <div class="container">
+            <div class="section-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage bookings and packages</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('bookings')">Bookings</button>
+                <button class="tab-btn" onclick="switchTab('packages')">Packages</button>
+                <button class="tab-btn" onclick="switchTab('create-package')">Create Package</button>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div class="tab-content active" id="bookings-tab">
+                <h3 style="color: var(--text); margin-bottom: 1.5rem;">Recent Bookings</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Package</th>
+                                <th>Guest</th>
+                                <th>Travelers</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTable">
+                            <!-- Bookings will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Packages Tab -->
+            <div class="tab-content" id="packages-tab">
+                <h3 style="color: var(--text); margin-bottom: 1.5rem;">All Packages</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Package Name</th>
+                                <th>Destination</th>
+                                <th>Duration</th>
+                                <th>Price</th>
+                                <th>Seats</th>
+                                <th>Booked</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="packagesTable">
+                            <!-- Packages will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Create Package Tab -->
+            <div class="tab-content" id="create-package-tab">
+                <h3 style="color: var(--text); margin-bottom: 1.5rem;">Create New Package</h3>
+                <form id="packageForm" onsubmit="createPackage(event)">
+                    <div class="form-group">
+                        <label>Package Name</label>
+                        <input type="text" id="pkgName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Destination</label>
+                            <input type="text" id="pkgDestination" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (Days)</label>
+                            <input type="number" id="pkgDuration" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price per Person</label>
+                            <input type="number" id="pkgPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Available Seats</label>
+                            <input type="number" id="pkgSeats" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="pkgDescription" placeholder="Package description">
+                    </div>
+                    <button type="submit" class="btn-confirm">Create Package</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 id="modalTitle">Book Your Getaway</h2>
+            
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="guestName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="guestEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="guestPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Travelers</label>
+                    <input type="number" id="numTravelers" min="1" value="1" onchange="updateTravelers()">
+                </div>
+
+                <div class="form-group">
+                    <label>Travel Date</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <input type="text" id="specialRequests" placeholder="Any special requirements?">
+                </div>
+
+                <h4 style="color: var(--text); margin-top: 1.5rem; margin-bottom: 1rem;">Traveler Details</h4>
+                <div class="travelers-container" id="travelersContainer">
+                    <!-- Traveler forms will be added here -->
+                </div>
+
+                <button type="submit" class="btn-confirm">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2>Admin Login</h2>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+
+                <button type="submit" class="btn-confirm">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About TravelHub</h4>
+                    <p style="color: rgba(255, 255, 255, 0.7);">Your trusted platform for booking unforgettable travel experiences worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#packages">Packages</a>
+                    <a href="#admin">Admin</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p style="color: rgba(255, 255, 255, 0.7);">Email: info@travelhub.com<br>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TravelHub. All rights reserved. | Powered by Your Company</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock data
+        let packages = [
+            {
+                id: 1,
+                name: "Paris Romance Package",
+                destination: "Paris, France",
+                duration: 5,
+                price: 1200,
+                image: "🇫🇷",
+                description: "Experience the magic of Paris",
+                seats: 20,
+                booked: 5
+            },
+            {
+                id: 2,
+                name: "Tokyo Adventure",
+                destination: "Tokyo, Japan",
+                duration: 7,
+                price: 1500,
+                image: "🇯🇵",
+                description: "Explore vibrant Tokyo culture",
+                seats: 15,
+                booked: 3
+            },
+            {
+                id: 3,
+                name: "Dubai Luxury",
+                destination: "Dubai, UAE",
+                duration: 4,
+                price: 1800,
+                image: "🇦🇪",
+                description: "Luxury in the desert",
+                seats: 25,
+                booked: 8
+            },
+            {
+                id: 4,
+                name: "New York City",
+                destination: "New York, USA",
+                duration: 6,
+                price: 950,
+                image: "🗽",
+                description: "The city that never sleeps",
+                seats: 30,
+                booked: 12
+            },
+            {
+                id: 5,
+                name: "Bali Beach",
+                destination: "Bali, Indonesia",
+                duration: 5,
+                price: 800,
+                image: "🏝️",
+                description: "Paradise on Earth",
+                seats: 40,
+                booked: 15
+            }
+        ];
+
+        let bookings = [];
+        let selectedPackage = null;
+        let currentUser = null;
+
+        // Initialize
+        function init() {
+            loadPackages();
+            loadBookings();
+            loadAdminPackages();
+        }
+
+        // Load packages
+        function loadPackages() {
+            const grid = document.getElementById('packagesGrid');
+            grid.innerHTML = packages.map(pkg => `
+                <div class="package-card" onclick="openBookingModal(${pkg.id})">
+                    <div class="package-image">${pkg.image}</div>
+                    <div class="package-info">
+                        <div class="package-badge">${pkg.duration} Days</div>
+                        <div class="package-name">${pkg.name}</div>
+                        <div class="package-dest">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${pkg.destination}
+                        </div>
+                        <div class="package-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Duration</span>
+                                <span class="detail-value">${pkg.duration} days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Available</span>
+                                <span class="detail-value">${pkg.seats - pkg.booked} seats</span>
+                            </div>
+                        </div>
+                        <div class="package-price">$${pkg.price}<span>/person</span></div>
+                        <button class="btn-book">Book Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter packages
+        function filterPackages() {
+            const destination = document.getElementById('searchDestination').value.toLowerCase();
+            const duration = parseInt(document.getElementById('filterDuration').value) || 0;
+            const maxPrice = parseInt(document.getElementById('filterPrice').value) || Infinity;
+
+            const filtered = packages.filter(pkg => {
+                const matchDest = pkg.destination.toLowerCase().includes(destination) || destination === '';
+                const matchDuration = duration === 0 || pkg.duration >= duration;
+                const matchPrice = pkg.price <= maxPrice;
+                return matchDest && matchDuration && matchPrice;
+            });
+
+            const grid = document.getElementById('packagesGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; color: white; text-align: center;">No packages found</p>';
+            } else {
+                grid.innerHTML = filtered.map(pkg => `
+                    <div class="package-card" onclick="openBookingModal(${pkg.id})">
+                        <div class="package-image">${pkg.image}</div>
+                        <div class="package-info">
+                            <div class="package-badge">${pkg.duration} Days</div>
+                            <div class="package-name">${pkg.name}</div>
+                            <div class="package-dest">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${pkg.destination}
+                            </div>
+                            <div class="package-price">$${pkg.price}<span>/person</span></div>
+                            <button class="btn-book">Book Now</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Open booking modal
+        function openBookingModal(packageId) {
+            selectedPackage = packages.find(p => p.id === packageId);
+            document.getElementById('modalTitle').innerHTML = `Book ${selectedPackage.name}`;
+            document.getElementById('bookingModal').classList.add('active');
+            updateTravelers();
+        }
+
+        // Update travelers
+        function updateTravelers() {
+            const num = parseInt(document.getElementById('numTravelers').value);
+            const container = document.getElementById('travelersContainer');
+            
+            container.innerHTML = '';
+            for (let i = 1; i <= num; i++) {
+                container.innerHTML += `
+                    <div class="traveler-form">
+                        <h4>Traveler ${i}</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" placeholder="Last Name" required>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Submit booking
+        function submitBooking(e) {
+            e.preventDefault();
+            
+            if (!selectedPackage) return;
+            
+            const booking = {
+                id: bookings.length + 1,
+                packageId: selectedPackage.id,
+                packageName: selectedPackage.name,
+                guestName: document.getElementById('guestName').value,
+                guestEmail: document.getElementById('guestEmail').value,
+                travelers: parseInt(document.getElementById('numTravelers').value),
+                date: document.getElementById('travelDate').value,
+                price: selectedPackage.price * parseInt(document.getElementById('numTravelers').value),
+                status: 'pending',
+                timestamp: new Date().toLocaleString()
+            };
+
+            bookings.push(booking);
+            selectedPackage.booked += booking.travelers;
+
+            // Update package seats
+            loadPackages();
+            loadAdminPackages();
+            
+            closeModal();
+            showToast('Booking confirmed! Check your email for details.', 'success');
+
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Load bookings
+        function loadBookings() {
+            const table = document.getElementById('bookingsTable');
+            if (bookings.length === 0) {
+                table.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #a0aec0;">No bookings yet</td></tr>';
+                return;
+            }
+
+            table.innerHTML = bookings.map(booking => `
+                <tr>
+                    <td>#${String(booking.id).padStart(4, '0')}</td>
+                    <td>${booking.packageName}</td>
+                    <td>${booking.guestName}</td>
+                    <td>${booking.travelers}</td>
+                    <td>$${booking.price}</td>
+                    <td><span class="status ${booking.status}">${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</span></td>
+                    <td>
+                        <button class="btn-action btn-view" onclick="viewBooking(${booking.id})">View</button>
+                        <button class="btn-action btn-delete" onclick="deleteBooking(${booking.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load admin packages
+        function loadAdminPackages() {
+            const table = document.getElementById('packagesTable');
+            table.innerHTML = packages.map(pkg => `
+                <tr>
+                    <td>${pkg.name}</td>
+                    <td>${pkg.destination}</td>
+                    <td>${pkg.duration} days</td>
+                    <td>$${pkg.price}</td>
+                    <td>${pkg.seats}</td>
+                    <td>${pkg.booked}</td>
+                    <td>
+                        <button class="btn-action btn-edit" onclick="editPackage(${pkg.id})">Edit</button>
+                        <button class="btn-action btn-delete" onclick="deletePackage(${pkg.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Create package
+        function createPackage(e) {
+            e.preventDefault();
+            
+            const newPackage = {
+                id: packages.length + 1,
+                name: document.getElementById('pkgName').value,
+                destination: document.getElementById('pkgDestination').value,
+                duration: parseInt(document.getElementById('pkgDuration').value),
+                price: parseFloat(document.getElementById('pkgPrice').value),
+                seats: parseInt(document.getElementById('pkgSeats').value),
+                image: '✈️',
+                description: document.getElementById('pkgDescription').value,
+                booked: 0
+            };
+
+            packages.push(newPackage);
+            loadPackages();
+            loadAdminPackages();
+
+            document.getElementById('packageForm').reset();
+            showToast('Package created successfully!', 'success');
+        }
+
+        // Delete booking
+        function deleteBooking(id) {
+            const booking = bookings.find(b => b.id === id);
+            if (confirm(`Delete booking #${String(id).padStart(4, '0')}?`)) {
+                const pkg = packages.find(p => p.id === booking.packageId);
+                pkg.booked -= booking.travelers;
+                bookings = bookings.filter(b => b.id !== id);
+                loadBookings();
+                loadPackages();
+                showToast('Booking deleted', 'success');
+            }
+        }
+
+        // View booking
+        function viewBooking(id) {
+            const booking = bookings.find(b => b.id === id);
+            alert(`Booking #${String(id).padStart(4, '0')}\n\nGuest: ${booking.guestName}\nEmail: ${booking.guestEmail}\nPackage: ${booking.packageName}\nTravelers: ${booking.travelers}\nPrice: $${booking.price}\nStatus: ${booking.status}\nDate: ${booking.date}`);
+        }
+
+        // Delete package
+        function deletePackage(id) {
+            if (confirm('Delete this package?')) {
+                packages = packages.filter(p => p.id !== id);
+                loadPackages();
+                loadAdminPackages();
+                showToast('Package deleted', 'success');
+            }
+        }
+
+        // Edit package
+        function editPackage(id) {
+            showToast('Edit functionality - coming soon!', 'success');
+        }
+
+        // Modal functions
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            currentUser = document.getElementById('loginEmail').value;
+            closeModal();
+            showToast('Login successful!', 'success');
+        }
+
+        // Switch tabs
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`${tab}-tab`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.className = `toast ${type} active`;
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            const loginModal = document.getElementById('loginModal');
+            if (event.target == modal) modal.classList.remove('active');
+            if (event.target == loginModal) loginModal.classList.remove('active');
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>

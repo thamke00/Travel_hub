@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelHub – Book Your Next Trip</title>
+  <meta name="description" content="Discover and book handpicked travel packages to the world's most stunning destinations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue:    #2563eb;
+      --blue-dk: #1d4ed8;
+      --blue-lt: #eff6ff;
+      --text:    #111827;
+      --sub:     #6b7280;
+      --border:  #e5e7eb;
+      --bg:      #f9fafb;
+      --white:   #ffffff;
+      --green:   #16a34a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px; border-radius: 8px; font-weight: 600;
+      font-size: .92rem; cursor: pointer; border: none; transition: all .2s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dk); }
+    .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-outline:hover { background: var(--blue-lt); }
+    .btn-white { background: #fff; color: var(--blue); font-weight: 700; }
+    .btn-white:hover { background: #f0f4ff; }
+
+    /* ── HEADER ── */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 200;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--blue);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo i { font-size: 1.3rem; }
+
+    nav { display: flex; align-items: center; gap: 4px; }
+    nav a {
+      padding: 8px 14px; border-radius: 7px; font-size: .9rem;
+      font-weight: 500; color: var(--sub); transition: all .18s;
+    }
+    nav a:hover { color: var(--text); background: var(--bg); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0ea5e9 100%);
+      padding: 90px 0 80px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 700px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; padding: 5px 14px; border-radius: 50px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700; color: #fff; line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.05rem; color: rgba(255,255,255,.82);
+      margin-bottom: 40px; max-width: 520px; line-height: 1.7;
+    }
+
+    /* ── SEARCH BOX ── */
+    .search-box {
+      background: #fff; border-radius: 12px;
+      padding: 16px 20px;
+      display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,.18);
+    }
+    .sf { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 130px; }
+    .sf label { font-size: .75rem; font-weight: 600; color: var(--sub); text-transform: uppercase; letter-spacing: .05em; }
+    .sf input, .sf select {
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 10px 12px; font-family: 'Inter', sans-serif;
+      font-size: .9rem; color: var(--text); outline: none;
+      transition: border .2s;
+    }
+    .sf input::placeholder { color: #aaa; }
+    .sf input:focus, .sf select:focus { border-color: var(--blue); }
+
+    .search-box .btn { align-self: flex-end; padding: 11px 26px; border-radius: 7px; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--blue-lt); border-bottom: 1px solid #dbeafe;
+      padding: 14px 0;
+    }
+    .trust-inner {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .85rem; font-weight: 500; color: var(--blue);
+    }
+    .trust-item i { font-size: .95rem; }
+
+    /* ── SECTION ── */
+    section { padding: 72px 0; }
+
+    .sec-label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
+    }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 700; margin-bottom: 10px; }
+    .sec-sub { color: var(--sub); font-size: .97rem; max-width: 480px; line-height: 1.7; }
+    .sec-head { margin-bottom: 48px; }
+
+    /* ── FILTERS ROW ── */
+    .filters {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .filter-chip {
+      background: var(--white); border: 1.5px solid var(--border);
+      padding: 7px 18px; border-radius: 50px; font-size: .85rem;
+      font-weight: 600; cursor: pointer; transition: all .18s; color: var(--sub);
+    }
+    .filter-chip:hover,
+    .filter-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    /* ── PACKAGE CARDS ── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .pkg-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+
+    .pkg-img {
+      position: relative; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    }
+
+    /* unique gradient per card color */
+    .gc-1 { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+    .gc-2 { background: linear-gradient(135deg, #0f766e, #0ea5e9); }
+    .gc-3 { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .gc-4 { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+    .gc-5 { background: linear-gradient(135deg, #15803d, #0ea5e9); }
+    .gc-6 { background: linear-gradient(135deg, #9f1239, #e11d48); }
+
+    .pkg-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(0,0,0,.45); color: #fff;
+      padding: 4px 12px; border-radius: 50px;
+      font-size: .75rem; font-weight: 600;
+    }
+    .pkg-fav {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(255,255,255,.9); width: 32px; height: 32px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; cursor: pointer; border: none; color: #ccc;
+      transition: all .2s;
+    }
+    .pkg-fav:hover, .pkg-fav.active { color: #ef4444; }
+
+    .pkg-body { padding: 20px; }
+
+    .pkg-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+    .pkg-name { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+    .pkg-rating { display: flex; align-items: center; gap: 4px; font-size: .82rem; font-weight: 600; color: #f59e0b; }
+
+    .pkg-loc { color: var(--sub); font-size: .84rem; margin-bottom: 14px; display: flex; align-items: center; gap: 5px; }
+
+    .pkg-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tag {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 50px;
+      font-size: .75rem; color: var(--sub); font-weight: 500;
+    }
+
+    .pkg-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .pkg-price { line-height: 1; }
+    .pkg-price .amount { font-size: 1.35rem; font-weight: 800; color: var(--blue); }
+    .pkg-price .per    { font-size: .75rem; color: var(--sub); }
+    .pkg-price .seats  { font-size: .75rem; color: var(--sub); margin-top: 3px; }
+
+    .btn-book {
+      background: var(--blue); color: #fff; border: none;
+      padding: 9px 20px; border-radius: 8px; font-weight: 600;
+      font-size: .875rem; cursor: pointer; transition: background .2s;
+    }
+    .btn-book:hover { background: var(--blue-dk); }
+
+    /* ── HOW IT WORKS ── */
+    #how { background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+
+    .step { text-align: center; }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; margin: 0 auto 18px;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .step p  { color: var(--sub); font-size: .875rem; line-height: 1.7; }
+
+    /* ── POPULAR DESTINATIONS ── */
+    .dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+    .dest-card {
+      border-radius: 12px; padding: 32px 16px;
+      text-align: center; cursor: pointer; transition: transform .2s;
+      border: 1px solid transparent;
+    }
+    .dest-card:hover { transform: translateY(-4px); border-color: var(--border); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    .dest-card .dest-flag { font-size: 2.8rem; margin-bottom: 10px; }
+    .dest-card .dest-name { font-weight: 600; font-size: .9rem; margin-bottom: 3px; }
+    .dest-card .dest-count { font-size: .78rem; color: var(--sub); }
+    .dc-1 { background: #f0f4ff; } .dc-2 { background: #f0fdf4; } .dc-3 { background: #fffbeb; }
+    .dc-4 { background: #fef2f2; } .dc-5 { background: #f0fdfa; } .dc-6 { background: #faf5ff; }
+
+    /* ── TESTIMONIALS ── */
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .review-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+    }
+    .review-stars { color: #f59e0b; font-size: .9rem; margin-bottom: 12px; }
+    .review-text { color: var(--text); font-size: .9rem; line-height: 1.7; margin-bottom: 18px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; color: #fff;
+    }
+    .av-1 { background: #4f46e5; } .av-2 { background: #0f766e; } .av-3 { background: #b45309; }
+    .reviewer-name { font-weight: 600; font-size: .9rem; }
+    .reviewer-loc  { font-size: .78rem; color: var(--sub); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      border-radius: 16px; padding: 56px 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #fff; margin-bottom: 8px; }
+    .cta-banner p  { color: rgba(255,255,255,.8); font-size: .95rem; }
+    .cta-actions   { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer { background: #111827; color: #9ca3af; padding: 56px 0 28px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;
+    }
+    @media(max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 230px; }
+
+    .footer-col h4 { color: #fff; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 16px; }
+    .footer-col a  { display: block; color: #9ca3af; font-size: .875rem; margin-bottom: 10px; transition: color .18s; }
+    .footer-col a:hover { color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid #1f2937; padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: .82rem; }
+    .socials { display: flex; gap: 8px; }
+    .socials a {
+      width: 34px; height: 34px; border-radius: 8px; background: #1f2937;
+      display: flex; align-items: center; justify-content: center;
+      color: #9ca3af; font-size: .85rem; transition: all .18s;
+    }
+    .socials a:hover { background: var(--blue); color: #fff; }
+
+    /* ── BOOKING MODAL ── */
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.55); z-index: 500;
+      align-items: center; justify-content: center; padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .overlay.open { display: flex; }
+
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 540px;
+      max-height: 90vh; overflow-y: auto; position: relative;
+    }
+
+    .modal-header {
+      padding: 24px 28px 0;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .modal-header h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; }
+    .modal-header p  { color: var(--sub); font-size: .85rem; margin-top: 4px; }
+    .modal-x {
+      background: var(--bg); border: none; width: 32px; height: 32px;
+      border-radius: 8px; cursor: pointer; font-size: 1rem; color: var(--sub);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all .18s;
+    }
+    .modal-x:hover { background: #fee2e2; color: #dc2626; }
+
+    .modal-pkg {
+      margin: 20px 28px;
+      background: var(--blue-lt); border: 1px solid #dbeafe;
+      border-radius: 10px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .modal-pkg-emoji { font-size: 2rem; }
+    .modal-pkg-info .name { font-weight: 700; font-size: .97rem; }
+    .modal-pkg-info .meta { font-size: .82rem; color: var(--sub); margin-top: 2px; }
+    .modal-pkg-price { margin-left: auto; font-size: 1.25rem; font-weight: 800; color: var(--blue); }
+
+    .modal-body { padding: 0 28px 28px; }
+
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media(max-width: 500px) { .frow { grid-template-columns: 1fr; } }
+
+    .fg { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .fg.full { grid-column: 1 / -1; }
+    .fg label { font-size: .8rem; font-weight: 600; color: var(--sub); }
+    .fg input, .fg select {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 13px; font-family: 'Inter', sans-serif;
+      font-size: .9rem; color: var(--text); outline: none; transition: border .2s;
+    }
+    .fg input:focus, .fg select:focus { border-color: var(--blue); }
+    .fg input::placeholder { color: #aaa; }
+
+    .traveler-block {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px; margin-bottom: 12px;
+    }
+    .traveler-block h4 { font-size: .85rem; font-weight: 700; color: var(--blue); margin-bottom: 12px; }
+
+    .price-row {
+      background: var(--bg); border-radius: 8px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 4px 0 20px;
+    }
+    .price-row span   { font-size: .88rem; color: var(--sub); }
+    .price-row strong { font-size: 1.2rem; color: var(--blue); }
+
+    .btn-confirm {
+      width: 100%; background: var(--green); color: #fff; border: none;
+      padding: 13px; border-radius: 10px; font-size: .97rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .2s;
+    }
+    .btn-confirm:hover { background: #15803d; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: #111827; color: #fff;
+      padding: 13px 20px; border-radius: 10px; font-size: .88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      transform: translateY(80px); opacity: 0;
+      transition: all .35s ease; max-width: 320px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast.ok   { border-left: 4px solid var(--green); }
+    #toast.err  { border-left: 4px solid #dc2626; }
+
+    /* ── EMPTY STATE ── */
+    .no-results {
+      grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--sub);
+    }
+    .no-results i { font-size: 2.5rem; margin-bottom: 12px; display: block; color: #cbd5e1; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 768px) {
+      .hero { padding: 60px 0 56px; }
+      .cta-banner { padding: 36px 28px; }
+      .cta-banner h2 { font-size: 1.5rem; }
+      
+      .mobile-btn { display: block; font-size: 1.5rem; color: var(--blue); cursor: pointer; }
+      nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: 16px 24px 24px; box-shadow: 0 10px 20px rgba(0,0,0,.1); border-top: 1px solid var(--border); }
+      nav.show { display: flex; }
+      nav a { width: 100%; padding: 12px; text-align: center; font-size: 1.05rem; }
+      nav .btn { justify-content: center; margin-left: 0 !important; margin-top: 8px; }
+    }
+    @media(min-width: 769px) {
+      .mobile-btn { display: none; }
+    }
+    @media(max-width: 560px) {
+      .search-box { flex-direction: column; }
+      .sf { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo"><i class="fas fa-paper-plane"></i> TravelHub</a>
+      <div class="mobile-btn" onclick="document.querySelector('nav').classList.toggle('show')"><i class="fas fa-bars"></i></div>
+      <nav>
+        <a href="#packages" onclick="document.querySelector('nav').classList.remove('show')">Packages</a>
+        <a href="#how" onclick="document.querySelector('nav').classList.remove('show')">How It Works</a>
+        <a href="#destinations" onclick="document.querySelector('nav').classList.remove('show')">Destinations</a>
+        <a href="#" onclick="event.preventDefault(); openMyBookings(); document.querySelector('nav').classList.remove('show')"><i class="fas fa-suitcase"></i> My Bookings</a>
+        <a href="#packages" class="btn btn-primary" style="margin-left:8px" onclick="document.querySelector('nav').classList.remove('show')">Book Now</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <h1>Explore Incredible India</h1>
+      <p>Browse curated travel packages to India's most iconic destinations. Simple booking, fair prices, unforgettable trips.</p>
+
+      <div class="search-box">
+        <div class="sf">
+          <label><i class="fas fa-search"></i> Destination</label>
+          <input type="text" id="sDest" placeholder="Goa, Kashmir, Kerala…" />
+        </div>
+        <div class="sf">
+          <label><i class="fas fa-clock"></i> Duration</label>
+          <select id="sDur">
+            <option value="">Any</option>
+            <option value="short">1–4 Days</option>
+            <option value="mid">5–7 Days</option>
+            <option value="long">8+ Days</option>
+          </select>
+        </div>
+        <div class="sf">
+          <label><i class="fas fa-rupee-sign"></i> Budget (₹)</label>
+          <input type="number" id="sPrice" placeholder="Max price…" min="0" />
+        </div>
+        <button class="btn btn-primary" onclick="runSearch()"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-inner">
+      <span class="trust-item"><i class="fas fa-shield-alt"></i> Secure Booking</span>
+      <span class="trust-item"><i class="fas fa-headset"></i> 24/7 Support</span>
+      <span class="trust-item"><i class="fas fa-tag"></i> Best Price Guarantee</span>
+      <span class="trust-item"><i class="fas fa-undo"></i> Free Cancellation</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PACKAGES ══ -->
+<section id="packages">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">Travel Packages</div>
+      <h2 class="sec-title">Find the Perfect Trip</h2>
+      <p class="sec-sub">Handpicked packages for every kind of traveler — from budget-friendly to luxury.</p>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="filters">
+      <button class="filter-chip active" onclick="applyFilter('all', this)">All</button>
+      <button class="filter-chip" onclick="applyFilter('short', this)">1–4 Days</button>
+      <button class="filter-chip" onclick="applyFilter('mid', this)">5–7 Days</button>
+      <button class="filter-chip" onclick="applyFilter('long', this)">8+ Days</button>
+      <button class="filter-chip" onclick="applyFilter('budget', this)">Under ₹15,000</button>
+      <button class="filter-chip" onclick="applyFilter('luxury', this)">Luxury ₹25,000+</button>
+    </div>
+
+    <div class="packages-grid" id="packagesGrid"></div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">Process</div>
+      <h2 class="sec-title">How It Works</h2>
+      <p class="sec-sub">Book your dream trip in three simple steps.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Browse & Choose</h3>
+        <p>Explore our curated packages, filter by destination, duration, or budget and find your perfect trip.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Fill in Details</h3>
+        <p>Enter your name, travel date, and traveler information. Takes less than 2 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Confirm & Go</h3>
+        <p>Get an instant confirmation and prepare for an amazing journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DESTINATIONS ══ -->
+<section id="destinations">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">Popular</div>
+      <h2 class="sec-title">Top Destinations in India</h2>
+      <p class="sec-sub">Explore our most booked locations across the country.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card dc-1" onclick="filterByDest('Goa')">
+        <div class="dest-flag">🏖️</div>
+        <div class="dest-name">Goa</div>
+        <div class="dest-count">West India</div>
+      </div>
+      <div class="dest-card dc-2" onclick="filterByDest('Kashmir')">
+        <div class="dest-flag">🏔️</div>
+        <div class="dest-name">Kashmir</div>
+        <div class="dest-count">North India</div>
+      </div>
+      <div class="dest-card dc-3" onclick="filterByDest('Kerala')">
+        <div class="dest-flag">🌿</div>
+        <div class="dest-name">Kerala</div>
+        <div class="dest-count">South India</div>
+      </div>
+      <div class="dest-card dc-4" onclick="filterByDest('Rajasthan')">
+        <div class="dest-flag">🏯</div>
+        <div class="dest-name">Rajasthan</div>
+        <div class="dest-count">West India</div>
+      </div>
+      <div class="dest-card dc-5" onclick="filterByDest('Manali')">
+        <div class="dest-flag">⛷️</div>
+        <div class="dest-name">Manali</div>
+        <div class="dest-count">Himachal Pradesh</div>
+      </div>
+      <div class="dest-card dc-6" onclick="filterByDest('Andaman')">
+        <div class="dest-flag">🐠</div>
+        <div class="dest-name">Andaman</div>
+        <div class="dest-count">Islands</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section style="background: var(--bg); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">Reviews</div>
+      <h2 class="sec-title">What Travelers Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Booked the Goa Beach Holiday and it was absolutely seamless. The resort was stunning, food was great, and everything was perfectly arranged. Will book again!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar av-1">P</div>
+          <div><div class="reviewer-name">Priya S.</div><div class="reviewer-loc">Bengaluru, Karnataka</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Kashmir trip was beyond expectations. Dal Lake, Gulmarg, the snow — everything was magical. TravelHub made the whole booking effortless."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar av-2">R</div>
+          <div><div class="reviewer-name">Rahul M.</div><div class="reviewer-loc">Delhi, India</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Kerala Backwaters was a dream. The houseboat stay, Ayurvedic massage, and lush greenery made it the best trip of our lives. Highly recommend!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar av-3">A</div>
+          <div><div class="reviewer-name">Anjali T.</div><div class="reviewer-loc">Mumbai, Maharashtra</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section>
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Join thousands of happy travelers. Book your trip today.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#packages" class="btn btn-white">Browse Packages</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><i class="fas fa-paper-plane"></i> TravelHub</div>
+        <p>Your trusted partner for booking unforgettable trips to the world's best destinations.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#packages">All Packages</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#how">How It Works</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TravelHub. All rights reserved.</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ BOOKING MODAL ══ -->
+<div class="overlay" id="bookingOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>Book Your Trip</h2>
+        <p>Fill in your details — takes less than 2 minutes.</p>
+      </div>
+      <button class="modal-x" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="modal-pkg" id="modalPkg"></div>
+
+    <div class="modal-body">
+      <form id="bookForm" onsubmit="submitBooking(event)">
+        <div class="frow">
+          <div class="fg">
+            <label>Full Name *</label>
+            <input type="text" id="bName" placeholder="John Smith" required />
+          </div>
+          <div class="fg">
+            <label>Email *</label>
+            <input type="email" id="bEmail" placeholder="john@email.com" required />
+          </div>
+          <div class="fg">
+            <label>Phone</label>
+            <input type="tel" id="bPhone" placeholder="+1 555 000 0000" />
+          </div>
+          <div class="fg">
+            <label>Travel Date *</label>
+            <input type="date" id="bDate" required />
+          </div>
+          <div class="fg">
+            <label>Travelers *</label>
+            <input type="number" id="bTrav" min="1" value="1" oninput="refreshTravForms(); recalc()" required />
+          </div>
+          <div class="fg">
+            <label>Special Requests</label>
+            <input type="text" id="bReq" placeholder="Dietary needs, etc." />
+          </div>
+        </div>
+
+        <div id="travForms"></div>
+
+        <div class="price-row">
+          <span>Total Estimated Price</span>
+          <strong id="totalAmt">₹0</strong>
+        </div>
+
+        <button type="submit" class="btn-confirm">
+          <i class="fas fa-check-circle"></i> Confirm Booking
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MY BOOKINGS MODAL ══ -->
+<div class="overlay" id="myBookingsOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>My Bookings</h2>
+        <p>Enter your email to view your upcoming trips.</p>
+      </div>
+      <button class="modal-x" onclick="closeMyBookings()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" style="padding-top: 24px;">
+      <div style="display:flex; gap:10px; margin-bottom: 24px;">
+        <input type="email" id="myBookingsEmail" placeholder="Your booking email address" style="flex:1; border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; outline: none; font-family:'Inter', sans-serif;" />
+        <button class="btn btn-primary" onclick="fetchMyBookings(this)">Lookup</button>
+      </div>
+      <div id="myBookingsList" style="display:flex; flex-direction:column; gap:14px; max-height:400px; overflow-y:auto; padding-right:8px;">
+        <div class="no-results" style="padding:20px; font-size:0.9rem;">Bookings will appear here.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div id="toast"><i id="tIcon" class="fas fa-check-circle"></i><span id="tMsg"></span></div>
+
+<script>
+  let packages = [];
+  let selectedPkg = null;
+
+  /* ─── DATA FETCHING ─── */
+  async function loadPackages() {
+    try {
+      const res = await fetch('/api/packages');
+      if (!res.ok) throw new Error('API Error');
+      packages = await res.json();
+      renderPackages(packages);
+    } catch (err) {
+      console.error(err);
+      document.getElementById('packagesGrid').innerHTML = '<div class="no-results" style="color:#ef4444"><i class="fas fa-exclamation-triangle"></i>Failed to load packages from database.</div>';
+    }
+  }
+
+  /* ─── RENDER ─── */
+  function renderPackages(list) {
+    const grid = document.getElementById('packagesGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div class="no-results"><i class="fas fa-search"></i>No packages match your filters.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(p => {
+      const avail = p.seats - p.booked;
+      const tags  = [p.days + ' days', avail + ' seats left', p.dest.split(',')[1]?.trim() || p.dest];
+      return `
+      <div class="pkg-card">
+        <div class="pkg-img ${p.gc}">
+          <span>${p.emoji}</span>
+          <span class="pkg-badge">${p.days} Days</span>
+          <button class="pkg-fav" onclick="event.stopPropagation(); this.classList.toggle('active')">
+            <i class="fas fa-heart"></i>
+          </button>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <div class="pkg-name">${p.name}</div>
+            <div class="pkg-rating"><i class="fas fa-star"></i> ${p.rating} <span style="color:#9ca3af;font-weight:400">(${p.reviews})</span></div>
+          </div>
+          <div class="pkg-loc"><i class="fas fa-map-marker-alt"></i> ${p.dest}</div>
+          <div class="pkg-tags">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <p style="font-size:.85rem;color:var(--sub);margin-bottom:14px;line-height:1.6">${p.desc}</p>
+          <div class="pkg-bottom">
+            <div class="pkg-price">
+              <div class="amount">₹${p.price.toLocaleString('en-IN')} <span style="font-size:.8rem;font-weight:500;color:var(--sub)">/person</span></div>
+              <div class="seats">${avail} seats remaining</div>
+            </div>
+            <button class="btn-book" onclick="openModal(${p.id})">Book Now</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  /* ─── SEARCH ─── */
+  function runSearch() {
+    const dest  = document.getElementById('sDest').value.toLowerCase();
+    const dur   = document.getElementById('sDur').value;
+    const maxP  = parseFloat(document.getElementById('sPrice').value) || Infinity;
+
+    const res = packages.filter(p => {
+      const okD  = !dest || p.dest.toLowerCase().includes(dest) || p.name.toLowerCase().includes(dest);
+      const okP  = p.price <= maxP;
+      let okDur  = true;
+      if (dur === 'short') okDur = p.days <= 4;
+      if (dur === 'mid')   okDur = p.days >= 5 && p.days <= 7;
+      if (dur === 'long')  okDur = p.days >= 8;
+      return okD && okP && okDur;
+    });
+
+    renderPackages(res);
+    resetFilterChips();
+    document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ─── FILTER CHIPS ─── */
+  function applyFilter(type, btn) {
+    let res;
+    if (type === 'all')    res = packages;
+    else if (type === 'short')  res = packages.filter(p => p.days <= 4);
+    else if (type === 'mid')    res = packages.filter(p => p.days >= 5 && p.days <= 7);
+    else if (type === 'long')   res = packages.filter(p => p.days >= 8);
+    else if (type === 'budget') res = packages.filter(p => p.price < 15000);
+    else if (type === 'luxury') res = packages.filter(p => p.price >= 25000);
+    else res = packages;
+
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderPackages(res);
+  }
+
+  function resetFilterChips() {
+    document.querySelectorAll('.filter-chip').forEach((c, i) => {
+      c.classList.toggle('active', i === 0);
+    });
+  }
+
+  function filterByDest(name) {
+    const res = packages.filter(p => p.dest.toLowerCase().includes(name.toLowerCase()));
+    renderPackages(res.length ? res : packages);
+    resetFilterChips();
+    document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ─── BOOKING MODAL ─── */
+  function openModal(id) {
+    selectedPkg = packages.find(p => p.id === id);
+    if (!selectedPkg) return;
+
+    document.getElementById('modalPkg').innerHTML = `
+      <span class="modal-pkg-emoji">${selectedPkg.emoji}</span>
+      <div class="modal-pkg-info">
+        <div class="name">${selectedPkg.name}</div>
+        <div class="meta">${selectedPkg.dest} &nbsp;·&nbsp; ${selectedPkg.days} days</div>
+      </div>
+      <div class="modal-pkg-price">₹${selectedPkg.price.toLocaleString('en-IN')}</div>`;
+
+    const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+    document.getElementById('bDate').min = tmr.toISOString().split('T')[0];
+
+    document.getElementById('bookForm').reset();
+    document.getElementById('bTrav').value = 1;
+    refreshTravForms();
+    recalc();
+    document.getElementById('bookingOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('bookingOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function refreshTravForms() {
+    const n = Math.max(1, parseInt(document.getElementById('bTrav').value) || 1);
+    document.getElementById('travForms').innerHTML = Array.from({length: n}, (_, i) => `
+      <div class="traveler-block">
+        <h4>Traveler ${i + 1}</h4>
+        <div class="frow" style="margin-bottom:0">
+          <div class="fg" style="margin-bottom:0"><label>First Name</label><input type="text" placeholder="First name" /></div>
+          <div class="fg" style="margin-bottom:0"><label>Last Name</label><input type="text" placeholder="Last name" /></div>
+        </div>
+      </div>`).join('');
+  }
+
+  function recalc() {
+    const n = parseInt(document.getElementById('bTrav').value) || 1;
+    const total = selectedPkg ? selectedPkg.price * n : 0;
+    document.getElementById('totalAmt').textContent = '₹' + total.toLocaleString('en-IN');
+  }
+
+  async function submitBooking(e) {
+    e.preventDefault();
+    if (!selectedPkg) return;
+
+    const n = parseInt(document.getElementById('bTrav').value);
+    const avail = selectedPkg.seats - selectedPkg.booked;
+    if (n > avail) { showToast('Not enough seats available for this package.', 'err'); return; }
+
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    btn.disabled = true;
+
+    try {
+      const payload = {
+        package_id: selectedPkg.id,
+        guest_name: document.getElementById('bName').value,
+        guest_email: document.getElementById('bEmail').value,
+        phone: document.getElementById('bPhone').value,
+        travelers: n,
+        travel_date: document.getElementById('bDate').value,
+        special_requests: document.getElementById('bReq').value,
+        total_price: selectedPkg.price * n
+      };
+
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || 'Booking failed');
+      }
+
+      closeModal();
+      showToast('🎉 Booking confirmed! We will contact you on your email shortly.', 'ok');
+      await loadPackages(); // refresh data to show updated seats
+    } catch (err) {
+      showToast('Error: ' + err.message, 'err');
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
+
+  /* ─── TOAST ─── */
+  let toastTimer;
+  function showToast(msg, type = 'ok') {
+    const el  = document.getElementById('toast');
+    const ic  = document.getElementById('tIcon');
+    el.className = type;
+    ic.className = 'fas ' + (type === 'ok' ? 'fa-check-circle' : 'fa-exclamation-circle');
+    document.getElementById('tMsg').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+  }
+
+  /* ─── CLOSE OVERLAY ON OUTSIDE CLICK ─── */
+  document.getElementById('bookingOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('bookingOverlay')) closeModal();
+  });
+  document.getElementById('myBookingsOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('myBookingsOverlay')) closeMyBookings();
+  });
+
+  /* ─── MY BOOKINGS ─── */
+  function openMyBookings() {
+    document.getElementById('myBookingsOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMyBookings() {
+    document.getElementById('myBookingsOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  async function fetchMyBookings(btn) {
+    const email = document.getElementById('myBookingsEmail').value.trim();
+    if (!email) return;
+    
+    const ogHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    btn.disabled = true;
+    
+    try {
+      const res = await fetch('/api/bookings?email=' + encodeURIComponent(email));
+      if(!res.ok) throw new Error('API failed');
+      const data = await res.json();
+      
+      const list = document.getElementById('myBookingsList');
+      if (data.length === 0) {
+        list.innerHTML = '<div class="no-results" style="padding:20px; font-size:0.9rem;">No bookings found for this email.</div>';
+      } else {
+        list.innerHTML = data.map(b => `
+          <div style="border:1px solid var(--border); border-radius:10px; padding:16px; background:var(--bg); text-align:left;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <strong style="color:var(--blue);">${b.package_name}</strong>
+              <span style="font-size:0.75rem; background:#22c55e; color:#fff; padding:3px 8px; border-radius:50px; font-weight:600; text-transform:uppercase;">${b.status}</span>
+            </div>
+            <div style="font-size:0.85rem; color:var(--sub); display:flex; flex-direction:column; gap:5px;">
+              <div><i class="fas fa-map-marker-alt" style="width:16px;"></i> ${b.destination}</div>
+              <div><i class="fas fa-calendar-alt" style="width:16px;"></i> ${new Date(b.travel_date).toLocaleDateString()}</div>
+              <div><i class="fas fa-users" style="width:16px;"></i> ${b.travelers} Traveler${b.travelers>1?'s':''}</div>
+              <div style="margin-top:6px; color:var(--text); font-weight:600;">Total Paid: ₹${b.total_price.toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    } catch(err) {
+      showToast('Error fetching data', 'err');
+    } finally {
+      btn.innerHTML = ogHtml;
+      btn.disabled = false;
+    }
+  }
+
+  /* ─── INIT ─── */
+  document.getElementById('packagesGrid').innerHTML = '<div class="no-results"><i class="fas fa-spinner fa-spin"></i> Loading packages...</div>';
+  loadPackages();
+</script>
+</body>
+</html>
